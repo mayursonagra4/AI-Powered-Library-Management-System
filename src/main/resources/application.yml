@@ -1,0 +1,111 @@
+spring:
+  application:
+    name: Library-Management-System
+  datasource:
+    url: jdbc:postgresql://localhost:5432/library_db
+    username: postgres
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  ai:
+    openai:
+      api-key: ${LLM_MODEL_API_KEY}
+      base-url: ${LLM_MODEL_BASE_URL}
+      chat:
+        options:
+          model: ${LLM_MODEL_NAME}
+          temperature: 0.2
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+    open-in-view: false
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+  devtools:
+    livereload:
+      enabled: false
+  task:
+    scheduling:
+      pool:
+        size: 5
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - profile
+              - email
+            redirect-uri: http://localhost:8080/login/oauth2/code/google
+        provider:
+          google:
+            authorization-uri: https://accounts.google.com/o/oauth2/v2/auth
+            token-uri: https://oauth2.googleapis.com/token
+            user-info-uri: https://www.googleapis.com/oauth2/v3/userinfo
+            user-name-attribute: sub
+
+server:
+  port: 8080
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 220MB
+
+razorpay:
+  key:
+    id: ${RAZORPAY_KEY_ID}
+    secret: ${RAZORPAY_KEY_SECRET}
+  callback:
+    base-url: http://localhost:5173
+
+app:
+  frontend:
+    reset-url: http://localhost:5173/auth/reset-password?token=
+    verify-url: http://localhost:5173/verify-email?token=
+
+library:
+  notification:
+    from: ${NOTIFICATION_EMAIL_FROM}
+    enabled: true
+    due-reminder-days: 3
+
+subscription:
+  default:
+    plan: MONTHLY
+  auto:
+    renew:
+      enabled: false
+  expiry:
+    check:
+      cron: "0 0 2 * * ?"
+
+logging:
+  level:
+    org.hibernate.SQL: OFF
+    org.hibernate.type.descriptor.sql: OFF
+    org.springframework.web.client.RestClient: INFO
+    org.springframework.web.client: INFO
+    org.springframework.http.client: INFO
+    org.springframework.ai.chat.client.advisor: INFO
