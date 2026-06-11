@@ -42,3 +42,7 @@ Library-Management.postman_environment.json
 mvnw.cmd
 mvnw
 POSTMAN_API_TESTING_GUIDE.md
+/.vscode
+/.agents
+skills-lock.json
+
