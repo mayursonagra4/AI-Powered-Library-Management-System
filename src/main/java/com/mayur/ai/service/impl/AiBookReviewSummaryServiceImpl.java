@@ -1,5 +1,7 @@
 package com.mayur.ai.service.impl;
 
+import org.springframework.cache.annotation.Cacheable;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -47,6 +49,7 @@ public class AiBookReviewSummaryServiceImpl implements AiBookReviewSummaryServic
     }
 
     @Override
+    @Cacheable(value = "aiReviewSummaries", key = "#bookId", unless = "#result == null")
     public BookReviewAiSummaryResponse generateSummary(Long bookId) throws BookException {
         Book book = bookRepository.findById(bookId)
                 .orElseThrow(() -> new BookException("Book not found with id: " + bookId));
